@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  erp-copilot-api:
+    build: .
+    container_name: erp_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # This ensures the AI can read your saved chunks.pkl file
+      - ./data:/app/data
+    env_file:
+      # This securely loads your Gemini and Pinecone keys into the container
+      - .env
+    restart: unless-stopped
